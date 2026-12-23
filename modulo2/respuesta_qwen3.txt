@@ -1,0 +1,2 @@
+Una API es una interfaz que permite a diferentes aplicaciones comunicarse y compartir datos. Sirve para integrar servicios externos en un proyecto, como obtener datos de una base de datos o acceder a funciones de un programa. Es esencial para desarrollar aplicaciones nuevas y mejorar la interacción entre sistemas.
+Tokens usados: 304

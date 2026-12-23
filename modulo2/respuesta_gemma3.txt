@@ -1,0 +1,6 @@
+¡Hola! Una API, o Interfaz de Programación de Aplicaciones, es como un menú o una receta para que diferentes programas de computadora se comuniquen entre sí.  En esencia, permite que una aplicación solicite información o servicios a otra aplicación sin que la segunda tenga que saber cómo funciona la primera. 
+
+Sirve para que las aplicaciones puedan compartir datos, funcionalidades y servicios de forma segura y eficiente, haciendo que las aplicaciones sean más flexibles y personalizables. 
+
+Es como un "puerto" donde diferentes programas pueden "hablar" entre sí.  ¡Es una herramienta muy importante en el desarrollo de software!
+Tokens usados: 167

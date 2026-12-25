@@ -1,0 +1,143 @@
+nohup: ignoring input
+
+[gemma3:1b] ¿Cuál es la unidad de la dosis absorbida en el Sistema Internacional? Responde solo el nombre de la unidad.
+Miligramos
+
+[gemma3:1b] Un isótopo tiene una vida media de 8 días. ¿Qué fracción de la muestra queda después de 24 días? Responde solo la fracción.
+1/26
+
+[gemma3:1b] ¿Cuál es la energía de un fotón de luz de 500 nm, en electronvoltios? Responde solo el número, aproximado.
+3.५
+
+[gemma3:1b] ¿Qué radiación ionizante penetra más: alfa, beta o gamma? Responde solo una palabra.
+Gamma
+
+[gemma3:1b] Escribe una función de Python que calcule la fracción que queda de un isótopo radiactivo, dados la vida media y el tiempo transcurrido.
+```python
+import math
+
+def calcular_fracion_queda(vida_media, tiempo_transcurrido):
+  """
+  Calcula la fracción que queda de un isótopo radiactivo, dados la vida media y el tiempo transcurrido.
+
+  Args:
+    vida_media: La vida media del isótopo radiactivo en años.
+    tiempo_transcurrido: El tiempo transcurrido en años.
+
+  Returns:
+    La fracción que queda del isótopo radiactivo.
+  """
+
+  if tiempo_transcurrido == 0:
+    return 0.0  # Evitar la división por cero
+
+  fracion_queda = 1 - (tiempo_transcurrido / vida_media)
+  return fracion_queda
+
+# Ejemplo de uso:
+vida_media = 1000  # años
+tiempo_transcurrido = 500  # años
+
+fracion = calcular_fracion_queda(vida_media, tiempo_transcurrido)
+print(f"La fracción que queda es: {fracion}")
+
+vida_media = 200
+tiempo_transcurrido = 100
+fracion = calcular_fracion_queda(vida_media, tiempo_transcurrido)
+print(f"La fracción que queda es: {fracion}")
+```
+
+**Explicación:**
+
+1. **Import `math`:**  Aunque no se usa directamente en la lógica de cálculo, `math` es una biblioteca estándar de Python que a veces se usa para cálculos más avanzados, y en este caso, no es estrictamente necesario.
+
+2. **Definición de la función `calcular_fracion_queda(vida_media, tiempo_transcurrido)`:**
+   - La función toma dos argumentos: `vida_media` (la vida media del isótopo) y `tiempo_transcurrido` (el tiempo transcurrido).
+
+3. **Manejo de caso de división por cero:**
+   - `if tiempo_transcurrido == 0:`:  Se verifica si el tiempo transcurrido es cero. Si lo es, la función devuelve 0.0 para evitar un error de división por cero.  Esto es una buena práctica para hacer que la función sea más robusta.
+
+4. **Cálculo de la fracción:**
+   - `fracion_queda = 1 - (tiempo_transcurrido / vida_media)`:  Esta es la fórmula fundamental para calcular la fracción que queda.  Se calcula la fracción restante dividiendo el tiempo transcurrido por la vida media y luego restando 1.
+
+5. **Retorno de la fracción:**
+   - `return fracion_queda`: La función devuelve el valor calculado de la fracción.
+
+6. **Ejemplo de uso:**
+   - Se proporcionan ejemplos de cómo usar la función con diferentes valores de `vida_media` y `tiempo_transcurrido`.  El resultado se imprime en la consola.
+
+**Cómo funciona la fórmula:**
+
+La fracción que queda se calcula como:
+
+`fracion_queda = 1 - (tiempo_transcurrido / vida_media)`
+
+Donde:
+
+* `tiempo_transcurrido` es el tiempo que ha pasado desde el inicio de la vida media.
+* `vida_media` es la vida media del isótopo.
+
+La función implementa esta fórmula de manera eficiente y clara.
+
+>>> gemma3:1b: 12.7 s por respuesta, 19 tokens por segundo
+
+
+[qwen3:1.7b] ¿Cuál es la unidad de la dosis absorbida en el Sistema Internacional? Responde solo el nombre de la unidad.
+Gray (Gy)
+
+[qwen3:1.7b] Un isótopo tiene una vida media de 8 días. ¿Qué fracción de la muestra queda después de 24 días? Responde solo la fracción.
+La fracción de la muestra que queda después de 24 días es $ \frac{1}{8} $.
+
+**Respuesta:** $\boxed{\dfrac{1}{8}}$
+
+[qwen3:1.7b] ¿Cuál es la energía de un fotón de luz de 500 nm, en electronvoltios? Responde solo el número, aproximado.
+2.5
+
+[qwen3:1.7b] ¿Qué radiación ionizante penetra más: alfa, beta o gamma? Responde solo una palabra.
+gamma
+
+[qwen3:1.7b] Escribe una función de Python que calcule la fracción que queda de un isótopo radiactivo, dados la vida media y el tiempo transcurrido.
+Para calcular la fracción de un isótopo radiactivo que queda después de un tiempo dado, podemos utilizar la fórmula de desintegración exponencial. La fracción restante se calcula como:
+
+$$
+\text{Fracción restante} = \left( \frac{1}{2} \right)^{\frac{t}{t_{1/2}}}
+$$
+
+Donde:
+- $ t $ es el tiempo transcurrido.
+- $ t_{1/2} $ es la vida media del isótopo.
+
+Esta fórmula se deriva de la relación entre la vida media y el decay constant, y se simplifica a una exponencial de base 2.
+
+---
+
+### Función en Python
+
+```python
+def fraction_remaining(t_half, t):
+    return (0.5) ** (t / t_half)
+```
+
+---
+
+### Ejemplo de Uso
+
+```python
+# Ejemplo: vida media = 10 años, tiempo = 10 años
+print(fraction_remaining(10, 10))  # Output: 0.5
+
+# Ejemplo: vida media = 5 años, tiempo = 10 años
+print(fraction_remaining(5, 10))  # Output: 0.25
+```
+
+---
+
+### Notas
+- La función asume que `t_half > 0` (vida media positiva).
+- Si `t` es negativo, la fracción restante será mayor a 1, lo cual no es físicamente posible en contextos de desintegración.
+- La fórmula es eficiente y precisa, sin necesidad de importar módulos adicionales.
+
+Esta solución es directa y fácil de implementar, garantizando precisión y claridad.
+
+>>> qwen3:1.7b: 104.9 s por respuesta, 10 tokens por segundo
+

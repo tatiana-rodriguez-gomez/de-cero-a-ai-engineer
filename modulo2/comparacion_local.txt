@@ -1,0 +1,122 @@
+
+[gemma3:1b] Explica qué es una base de datos relacional en dos frases.
+Una base de datos relacional es un sistema que organiza la información en tablas con filas y columnas, conectando estas tablas a través de relaciones para permitir consultas y manipulación eficiente de los datos.
+
+[gemma3:1b] ¿Cuál es la diferencia entre una lista y una tupla en Python? Responde en dos frases.
+Las listas son colecciones ordenadas e mutables de elementos, mientras que las tuplas son colecciones ordenadas e inmutables de elementos.  En resumen, las listas son más flexibles y se pueden modificar, mientras que las tuplas son más simples y su contenido no puede cambiar después de su creación.
+
+[gemma3:1b] Escribe una función de Python que diga si un número es primo.
+```python
+def es_primo(numero):
+  """
+  Determina si un número es primo.
+
+  Args:
+    numero: El número entero a verificar.
+
+  Returns:
+    True si el número es primo, False en caso contrario.
+  """
+  if numero <= 1:
+    return False  # Los números menores o iguales a 1 no son primos
+
+  # Iterar desde 2 hasta la raíz cuadrada del número
+  for i in range(2, int(numero**0.5) + 1):
+    if numero % i == 0:
+      return False  # Si es divisible por algún número, no es primo
+
+  return True  # Si no se encontró ningún divisor, es primo
+
+
+# Ejemplos de uso:
+print(es_primo(2))  # True
+print(es_primo(3))  # True
+print(es_primo(4))  # False
+print(es_primo(5))  # True
+print(es_primo(10)) # False
+print(es_primo(29)) # True
+```
+
+**Explicación:**
+
+1. **Manejo de casos base:**
+   - `if numero <= 1:`: Si el número es menor o igual a 1, no es primo, por lo que devuelve `False`.  Los números primos son definidos como números mayores que 1 que solo son divisibles por 1 y por sí mismos.
+
+2. **Iteración:**
+   - `for i in range(2, int(numero**0.5) + 1):`:  Este bucle itera desde 2 hasta la raíz cuadrada del número.  La razón por la que solo iteramos hasta la raíz cuadrada es que si un número tiene un divisor mayor que su raíz cuadrada, también debe tener un divisor menor que su raíz cuadrada.  Esto optimiza el proceso de comprobación de divisibilidad.
+
+3. **Verificación de divisibilidad:**
+   - `if numero % i == 0:`:  Dentro del bucle, se verifica si el número es divisible por `i` (el valor actual del bucle).
+   - `return False`: Si el número es divisible por `i`, significa que no es primo, por lo que la función devuelve `False`.
+
+4. **Si no se encuentra ningún divisor:**
+   - `return True`: Si el bucle `for` se completa sin encontrar ningún divisor, significa que el número es primo, por lo que la función devuelve `True`.
+
+**Cómo funciona la optimización de la raíz cuadrada:**
+
+La optimización de iterar solo hasta la raíz cuadrada del número es crucial para la eficiencia.  Si un número `n` tiene un divisor mayor que su raíz cuadrada, también debe tener un divisor menor que su raíz cuadrada.  Por ejemplo:
+
+- Si `n = 36`, su raíz cuadrada es 6.
+- Si `n = 36` y `36` es divisible por 4, entonces `36` también es divisible por 4.  Pero si `36` es divisible por 4, entonces `36` también es divisible por 9 (que es menor que 6).  Por lo tanto, si solo necesitamos verificar divisores hasta la raíz cuadrada, podemos encontrar todos los divisores de `n` en un número limitado de iteraciones.
+
+[gemma3:1b] Resume en una frase para qué sirve Git.
+Git es un sistema de control de versiones que permite rastrear y colaborar en cambios en archivos, asegurando la integridad y la capacidad de revertir a versiones anteriores.
+
+[gemma3:1b] ¿Cuánto es 17 por 23? Responde solo el número.
+49
+
+>>> gemma3:1b: 22.5 s por respuesta, 16 tokens por segundo
+
+
+[qwen3:1.7b] Explica qué es una base de datos relacional en dos frases.
+Una base de datos relacional es un modelo de datos estructurado que utiliza tablas para almacenar información, con reglas claras sobre cómo organizar y relacionar los datos. Además, se basa en principios como la normalización y la integridad de datos, garantizando consistencia y precisión en la información almacenada.
+
+[qwen3:1.7b] ¿Cuál es la diferencia entre una lista y una tupla en Python? Responde en dos frases.
+Una lista en Python es mutable y se puede modificar después de su creación, mientras que una tupla es inmutable y no se puede modificar. Las listas se utilizan cuando se necesita cambiar los elementos, mientras que las tuplas se usan cuando la información es fija.
+
+[qwen3:1.7b] Escribe una función de Python que diga si un número es primo.
+Aquí tienes una función en Python que verifica si un número es primo:
+
+```python
+import math
+
+def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(math.sqrt(n)) + 1):
+        if n % i == 0:
+            return False
+    return True
+```
+
+### Explicación de la Función:
+
+1. **Casos de entrada especiales**:
+   - Si el número es menor que 2, es inmediatamente no primo.
+   - Si el número es 2, la función devuelve `True` ya que 2 es primo.
+
+2. **Bucle para verificar divisibilidad**:
+   - El bucle recorre los números enteros desde 2 hasta la raíz cuadrada del número dado (inclusivo).
+   - Si encuentra un divisor que divida al número sin resto, devuelve `False`.
+   - Si no encuentra ningún divisor, devuelve `True`.
+
+3. **Ejemplos**:
+   - `is_prime(2)` → `True`
+   - `is_prime(4)` → `False` (4 es divisible por 2)
+   - `is_prime(15)` → `False` (15 es divisible por 3)
+   - `is_prime(25)` → `False` (25 es divisible por 5)
+
+### Nota:
+- La función importa `math` para acceder a `sqrt`.
+- El rango se define como `range(2, int(math.sqrt(n)) + 1)` para evitar que el bucle se ejecute en un rango vacío cuando `sqrt(n)` es un número entero.
+
+Esta implementación es eficiente y maneja todos los casos de entrada válidos.
+
+[qwen3:1.7b] Resume en una frase para qué sirve Git.
+Git es un sistema de control de versiones que facilita la colaboración, la tracking de cambios, el ramificarse, la unión y la mantenimiento de la historia de los cambios en un proyecto de desarrollo.
+
+[qwen3:1.7b] ¿Cuánto es 17 por 23? Responde solo el número.
+391
+
+>>> qwen3:1.7b: 81.9 s por respuesta, 11 tokens por segundo
+
